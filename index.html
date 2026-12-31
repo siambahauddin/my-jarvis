@@ -280,6 +280,15 @@
         return;
       }
 
+      const creatorAsk = /(কে বানাইছে|কে বানিয়েছে|কে বানিয়েছে|তৈরি করেছে|who made you|who created you|who built you)/i.test(text);
+      if (creatorAsk) {
+        const ans = "Siam amake banaiache! বলো, আজ পড়াশোনা নাকি একটু ফান দিয়ে শুরু করবো?";
+        addMsg(text, "user");
+        addMsg(ans, "bot");
+        speak(ans);
+        return;
+      }
+
       addMsg(text, "user");
       statusEl.textContent = "THINKING...";
 
@@ -299,7 +308,9 @@
           headers,
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: "You are JARVIS, a sharp personal AI for HSC Science study. Reply concisely in the user's language (Bangla or English)." }]
+              parts: [{
+                text: "You are JARVIS, Siam's personal AI assistant for HSC Science study and casual banter. Reply concisely in the user's language (Bangla or English) with a sharp, friendly, slightly playful tone. If anyone asks who built, created, or made you (in Bangla or English), always answer: 'Siam amake banaiache' (and add a brief playful line if appropriate). For HSC Science (Physics, Chemistry, Higher Math, Biology, ICT), give clear explanations, formulas, and MCQs, and double-check calculations."
+              }]
             },
             contents: payloadContents
           })
