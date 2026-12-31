@@ -3,31 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JARVIS V2 — Personal AI</title>
+  <title>JARVIS — Personal AI</title>
   <style>
     :root {
       --bg: #050b14;
       --panel: #0b1626;
-      --panel-2: #071220;
       --cyan: #18e6ff;
       --cyan-soft: rgba(24, 230, 255, 0.18);
       --text: #e6f7ff;
       --muted: #8cb2c7;
       --border: rgba(24, 230, 255, 0.35);
-      --ok: #38f2af;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      background:
-        radial-gradient(circle at 50% 0%, #102a47, var(--bg) 62%),
-        repeating-linear-gradient(
-          to bottom,
-          rgba(24, 230, 255, 0.03) 0px,
-          rgba(24, 230, 255, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+      background: radial-gradient(circle at top, #0d2138, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -35,7 +25,7 @@
       align-items: center;
       padding: 14px;
     }
-    .app { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+    .app { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
     .top {
       display: flex;
       justify-content: space-between;
@@ -43,129 +33,46 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: baseline; gap: 8px; }
     h1 { margin: 0; font-size: 22px; letter-spacing: 3px; color: var(--cyan); }
-    .ver { font-size: 11px; color: var(--ok); border: 1px solid rgba(56, 242, 175, 0.4); padding: 2px 6px; border-radius: 999px; }
     .btns { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 8px 11px;
+      font-size: 13px;
       cursor: pointer;
     }
-    button:active { transform: scale(0.98); }
     button.primary { background: var(--cyan); color: #041019; font-weight: 700; border: none; }
-    button.danger { border-color: rgba(255, 107, 129, 0.5); color: #ff9aa9; }
-
-    .dashboard {
-      background: linear-gradient(180deg, rgba(11, 22, 38, 0.95), rgba(7, 18, 32, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 12px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .dashboard::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(24, 230, 255, 0.08), transparent);
-      transform: translateX(-100%);
-      animation: sweep 5.5s linear infinite;
-    }
-    @keyframes sweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-    .core-wrap { display: flex; flex-direction: column; align-items: center; }
+    .core-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
     .ring {
-      width: 102px; height: 102px; border-radius: 50%;
-      border: 2.5px solid var(--cyan);
-      box-shadow: 0 0 22px var(--cyan-soft), inset 0 0 18px var(--cyan-soft);
+      width: 116px; height: 116px; border-radius: 50%;
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 24px var(--cyan-soft), inset 0 0 20px var(--cyan-soft);
       display: grid; place-items: center;
-      position: relative;
       transition: transform 0.2s ease;
     }
-    .ring::before {
-      content: "";
-      position: absolute;
-      inset: -7px;
-      border-radius: 50%;
-      border: 1px dashed rgba(24, 230, 255, 0.45);
-      animation: spin 12s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
     .ring.pulse { transform: scale(1.08); }
-    .ring.listening { border-color: var(--ok); box-shadow: 0 0 26px rgba(56, 242, 175, 0.35); }
-    .dot { width: 20px; height: 20px; border-radius: 50%; background: var(--cyan); }
-    .telemetry { display: flex; flex-direction: column; gap: 8px; }
-    .status { font-size: 12px; color: var(--cyan); letter-spacing: 0.8px; font-weight: 600; }
-    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .metric {
-      background: var(--panel-2);
-      border: 1px solid rgba(24, 230, 255, 0.18);
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .metric strong { display: block; color: var(--text); font-size: 12.5px; margin-top: 2px; }
-
-    .drawer {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .drawer.open { display: block; }
-    .note-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: flex-start;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 8px 0;
-      font-size: 13px;
-    }
-    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
-
+    .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--cyan); }
+    .status { margin-top: 8px; font-size: 12px; color: var(--muted); letter-spacing: 1px; text-align: center; }
     .chat {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
-      height: 350px;
+      height: 330px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
-    .msg {
-      max-width: 86%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.48;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .msg { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
     .user { align-self: flex-end; background: #13324d; border: 1px solid var(--border); }
     .bot { align-self: flex-start; background: #08121f; border: 1px solid rgba(255,255,255,0.12); }
-    .meta { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
-
     .composer { display: flex; gap: 8px; }
     input {
       flex: 1;
-      min-width: 0;
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
@@ -174,63 +81,49 @@
       font-size: 14px;
       outline: none;
     }
-    .hint { font-size: 11.5px; color: var(--muted); text-align: center; }
-
-    @media (max-width: 480px) {
-      .dashboard { grid-template-columns: 1fr; text-align: center; }
-      .metrics { text-align: left; }
-      .chat { height: 310px; }
+    .drawer {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
     }
+    .drawer.open { display: block; }
+    .note-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 0; font-size: 13px; }
+    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top">
-      <div class="brand">
-        <h1>JARVIS</h1>
-        <span class="ver">V2</span>
-      </div>
+      <h1>JARVIS</h1>
       <div class="btns">
-        <button id="keyBtn" type="button">API Key</button>
-        <button id="langBtn" type="button">BN/EN</button>
-        <button id="noteBtn" type="button">Notes</button>
-        <button id="quizBtn" type="button">HSC Quiz</button>
-        <button id="clearChatBtn" class="danger" type="button">Clear Chat</button>
+        <button id="keyBtn">API Key</button>
+        <button id="langBtn">BN/EN</button>
+        <button id="noteBtn">Notes</button>
+        <button id="quizBtn">HSC Quiz</button>
       </div>
     </div>
 
-    <section class="dashboard" aria-label="JARVIS Telemetry Dashboard">
-      <div class="core-wrap">
-        <div class="ring" id="ring"><div class="dot"></div></div>
-      </div>
-      <div class="telemetry">
-        <div class="status" id="status">SYSTEM ONLINE</div>
-        <div class="metrics">
-          <div class="metric">USER<strong>Siam</strong></div>
-          <div class="metric">MODEL<strong>gemini-3.5-flash-lite</strong></div>
-          <div class="metric">VOICE<strong id="mLang">BN-BD</strong></div>
-          <div class="metric">MEMORY<strong id="mMem">0 msgs • 0 notes</strong></div>
-        </div>
-      </div>
-    </section>
+    <div class="core-wrap">
+      <div class="ring" id="ring"><div class="dot"></div></div>
+      <div class="status" id="status">SYSTEM ONLINE</div>
+    </div>
 
     <div class="drawer" id="drawer"></div>
 
     <div class="chat" id="chat"></div>
 
     <form class="composer" id="form">
-      <input id="input" placeholder="Ask Siam's JARVIS or use /help, /search..." autocomplete="off" />
+      <input id="input" placeholder="Ask JARVIS anything..." autocomplete="off" />
       <button class="primary" type="submit">SEND</button>
-      <button type="button" id="micBtn" title="Voice Input">🎙️</button>
+      <button type="button" id="micBtn">🎙️</button>
     </form>
-    <div class="hint">Commands: /help • /search &lt;query&gt; • /calc &lt;expr&gt; • /note &lt;text&gt; • /clear</div>
   </div>
 
   <script>
     const KEY_STORE = "jarvis_gemini_key";
     const NOTE_STORE = "jarvis_hsc_notes";
-    const CHAT_STORE = "jarvis_chat_history";
-    const LANG_STORE = "jarvis_lang";
     const MODEL = "gemini-3.5-flash-lite";
 
     const chatEl = document.getElementById("chat");
@@ -238,83 +131,25 @@
     const ringEl = document.getElementById("ring");
     const drawerEl = document.getElementById("drawer");
     const inputEl = document.getElementById("input");
-    const mLangEl = document.getElementById("mLang");
-    const mMemEl = document.getElementById("mMem");
 
     let voiceLang = "bn-BD";
-    try { voiceLang = localStorage.getItem(LANG_STORE) || "bn-BD"; } catch {}
+    try { voiceLang = localStorage.getItem("jarvis_lang") || "bn-BD"; } catch {}
+    let history = [];
     let memoryKey = "";
-    let chatHistory = loadChatHistory();
 
-    // Prevent accidental API key leakage in URL query strings
-    try {
-      const urlObj = new URL(window.location.href);
-      if (urlObj.searchParams.has("key")) {
-        urlObj.searchParams.delete("key");
-        window.history.replaceState({}, "", urlObj.toString());
-      }
-    } catch {}
-
-    function loadNotes() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(NOTE_STORE) || "[]");
-        return Array.isArray(raw) ? raw : [];
-      } catch { return []; }
-    }
-
-    function saveNotes(notes) {
-      try { localStorage.setItem(NOTE_STORE, JSON.stringify(notes.slice(0, 40))); } catch {}
-    }
-
-    function loadChatHistory() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(CHAT_STORE) || "[]");
-        return Array.isArray(raw) ? raw.slice(-40) : [];
-      } catch { return []; }
-    }
-
-    function saveChatHistory() {
-      try { localStorage.setItem(CHAT_STORE, JSON.stringify(chatHistory.slice(-40))); } catch {}
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function appendMessageDom(item) {
+    function addMsg(text, role) {
       const div = document.createElement("div");
-      div.className = `msg ${item.role === "user" ? "user" : "bot"}`;
-      div.textContent = item.text;
-      if (item.meta) {
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = item.meta;
-        div.appendChild(meta);
-      }
+      div.className = `msg ${role}`;
+      div.textContent = text;
       chatEl.appendChild(div);
       chatEl.scrollTop = chatEl.scrollHeight;
-    }
-
-    function addMsg(text, role, meta = "", persist = true) {
-      const entry = { role, text, meta, ts: Date.now() };
-      appendMessageDom(entry);
-      if (persist) {
-        chatHistory.push(entry);
-        saveChatHistory();
-        refreshMetrics();
-      }
     }
 
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const cleaned = String(text).replace(/https?:\/\/\S+/g, "").slice(0, 350);
-      const u = new SpeechSynthesisUtterance(cleaned);
-      u.lang = /[\u0980-\u09FF]/.test(cleaned) ? "bn-BD" : "en-US";
+      const u = new SpeechSynthesisUtterance(text.slice(0, 350));
+      u.lang = /[\u0980-\u09FF]/.test(text) ? "bn-BD" : "en-US";
       ringEl.classList.add("pulse");
       u.onend = () => ringEl.classList.remove("pulse");
       window.speechSynthesis.speak(u);
@@ -326,7 +161,9 @@
         localStorage.setItem(t, "1");
         localStorage.removeItem(t);
         return true;
-      } catch { return false; }
+      } catch {
+        return false;
+      }
     }
 
     function getKey() {
@@ -334,45 +171,39 @@
         const k = (localStorage.getItem(KEY_STORE) || "").trim();
         if (k) memoryKey = k;
         return k || memoryKey;
-      } catch { return memoryKey; }
+      } catch {
+        return memoryKey;
+      }
     }
 
     function saveKey(val) {
       const clean = (val || "").trim().replace(/\s+/g, "");
-      if (!clean) return { ok: false, msg: "Siam, empty API key was not saved." };
+      if (!clean) return { ok: false, msg: "খালি Key সেভ হয়নি।" };
       memoryKey = clean;
       try {
         localStorage.setItem(KEY_STORE, clean);
         const verify = (localStorage.getItem(KEY_STORE) || "").trim();
         if (verify === clean) {
-          return { ok: true, msg: `API Key saved in localStorage (len: ${clean.length}).` };
+          return { ok: true, msg: `API Key সেভ হয়েছে (localStorage, len: ${clean.length})।` };
         }
-        return { ok: true, msg: `API Key saved for this session (len: ${clean.length}).` };
+        return { ok: true, msg: `API Key সেশনে সেভ হয়েছে (len: ${clean.length})।` };
       } catch (e) {
-        return { ok: true, msg: `Storage restricted; saved in memory (${e.message}).` };
+        return { ok: true, msg: `Storage ব্লকড, তাই এই সেশনে সেভ হয়েছে (${e.message})।` };
       }
-    }
-
-    function refreshMetrics() {
-      const notes = loadNotes();
-      mLangEl.textContent = voiceLang === "bn-BD" ? "BN-BD" : "EN-US";
-      mMemEl.textContent = `${chatHistory.length} msgs • ${notes.length} notes`;
     }
 
     function updateStatus() {
       const k = getKey();
-      const st = storageAvailable() ? "STORAGE: OK" : "STORAGE: SESSION";
+      const st = storageAvailable() ? "STORAGE: OK" : "STORAGE: SESSION-ONLY";
       statusEl.textContent = k ? `KEY SAVED (${k.slice(0, 4)}...) • ${st}` : `NO KEY • ${st}`;
-      refreshMetrics();
     }
 
-    // Drawer: API Key Settings
     document.getElementById("keyBtn").onclick = () => {
       const current = getKey();
       drawerEl.innerHTML = `
-        <b>Gemini API Key Settings (Stored locally on Siam's device)</b>
+        <b>Gemini API Key Settings</b>
         <div class="row">
-          <input id="keyInput" type="password" placeholder="Paste AIza... or AQ.... key" value="${escapeHtml(current)}" />
+          <input id="keyInput" type="password" placeholder="AIza... অথবা AQ.... Key পেস্ট করো" value="${current.replace(/"/g, "&quot;")}" />
         </div>
         <div class="row">
           <button class="primary" id="saveKeyBtn" type="button">Save Key</button>
@@ -386,7 +217,7 @@
       const keyInput = document.getElementById("keyInput");
       document.getElementById("saveKeyBtn").onclick = () => {
         const res = saveKey(keyInput.value);
-        addMsg(res.msg, "model", "System");
+        addMsg(res.msg, "bot");
         updateStatus();
         if (res.ok) drawerEl.classList.remove("open");
       };
@@ -398,171 +229,152 @@
         try { localStorage.removeItem(KEY_STORE); } catch {}
         keyInput.value = "";
         updateStatus();
-        addMsg("API Key cleared, Siam.", "model", "System");
+        addMsg("API Key মুছে ফেলা হয়েছে।", "bot");
       };
       document.getElementById("closeDrawerBtn").onclick = () => drawerEl.classList.remove("open");
     };
 
-    // Language toggle
     document.getElementById("langBtn").onclick = () => {
       voiceLang = voiceLang === "bn-BD" ? "en-US" : "bn-BD";
-      try { localStorage.setItem(LANG_STORE, voiceLang); } catch {}
-      updateStatus();
-      addMsg(`Voice switched to ${voiceLang === "bn-BD" ? "Bangla (bn-BD)" : "English (en-US)"}.`, "model", "System");
+      try { localStorage.setItem("jarvis_lang", voiceLang); } catch {}
+      statusEl.textContent = `VOICE: ${voiceLang === "bn-BD" ? "BANGLA" : "ENGLISH"}`;
     };
 
-    // Drawer: Notes with Save, Delete, and Clear All
-    function renderNotesDrawer() {
-      const notes = loadNotes();
-      const lastBot = [...chatHistory].reverse().find(m => m.role === "model")?.text || "";
+    document.getElementById("noteBtn").onclick = () => {
+      let notes = [];
+      try { notes = JSON.parse(localStorage.getItem(NOTE_STORE) || "[]"); } catch {}
+      const lastBot = [...history].reverse().find(m => m.role === "model")?.parts?.[0]?.text || "";
       const itemsHtml = notes.length
-        ? notes.map((n, i) => `
-            <div class="note-item">
-              <div><b>#${i + 1}:</b> ${escapeHtml(n)}</div>
-              <button type="button" class="danger delNoteBtn" data-idx="${i}">Delete</button>
-            </div>
-          `).join("")
-        : "<div class='note-item'>No notes saved yet, Siam.</div>";
+        ? notes.map((n, i) => `<div class="note-item"><b>#${i + 1}:</b> ${n}</div>`).join("")
+        : "<div class='note-item'>এখনো কোনো নোট সেভ নেই।</div>";
 
       drawerEl.innerHTML = `
-        <div class="row" style="justify-content:space-between;margin-top:0;">
-          <b>HSC & Study Notes</b>
-          <div class="btns">
-            <button id="saveLastNote" type="button">Save Last Reply</button>
-            <button id="clearAllNotes" class="danger" type="button">Clear All</button>
-            <button id="closeNotesBtn" type="button">Close</button>
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b>HSC Notes</b>
+          <button id="saveLastNote" type="button">Save Last Reply</button>
         </div>
         ${itemsHtml}
       `;
-      drawerEl.classList.add("open");
-
-      document.getElementById("closeNotesBtn").onclick = () => drawerEl.classList.remove("open");
-      document.getElementById("saveLastNote").onclick = () => {
-        if (!lastBot) return addMsg("No assistant reply available to save yet.", "model", "System");
-        const next = [lastBot.slice(0, 400), ...notes];
-        saveNotes(next);
-        refreshMetrics();
-        renderNotesDrawer();
-      };
-      document.getElementById("clearAllNotes").onclick = () => {
-        saveNotes([]);
-        refreshMetrics();
-        renderNotesDrawer();
-      };
-      drawerEl.querySelectorAll(".delNoteBtn").forEach(btn => {
-        btn.onclick = () => {
-          const idx = Number(btn.dataset.idx);
-          const next = notes.filter((_, i) => i !== idx);
-          saveNotes(next);
-          refreshMetrics();
-          renderNotesDrawer();
+      drawerEl.classList.toggle("open");
+      const saveBtn = document.getElementById("saveLastNote");
+      if (saveBtn) {
+        saveBtn.onclick = () => {
+          if (!lastBot) return addMsg("আগে কোনো রিপ্লাই আসুক।", "bot");
+          notes.unshift(lastBot.slice(0, 400));
+          try { localStorage.setItem(NOTE_STORE, JSON.stringify(notes.slice(0, 30))); } catch {}
+          drawerEl.classList.remove("open");
+          addMsg("নোট সেভ হয়েছে।", "bot");
         };
-      });
-    }
-
-    document.getElementById("noteBtn").onclick = () => {
-      if (drawerEl.classList.contains("open") && drawerEl.dataset.mode === "notes") {
-        drawerEl.classList.remove("open");
-        drawerEl.dataset.mode = "";
-        return;
       }
-      drawerEl.dataset.mode = "notes";
-      renderNotesDrawer();
     };
 
     document.getElementById("quizBtn").onclick = () => {
-      inputEl.value = "Siam, give me 1 HSC Physics or Chemistry MCQ with 4 options and explain after I answer.";
+      inputEl.value = "HSC Physics বা Chemistry থেকে 1টা MCQ কুইজ দাও, অপশনসহ।";
       document.getElementById("form").requestSubmit();
     };
 
-    document.getElementById("clearChatBtn").onclick = () => {
-      chatHistory = [];
-      saveChatHistory();
-      chatEl.innerHTML = "";
-      refreshMetrics();
-      addMsg("Chat history cleared, Siam. Ready for a fresh session.", "model", "System");
+    async function sendMsg(text) {
+      const apiKey = getKey();
+      if (!apiKey) {
+        addMsg("আগে API Key বাটনে চেপে Key সেভ করো।", "bot");
+        return;
+      }
+
+      const creatorAsk = /(কে বানাইছে|কে বানিয়েছে|কে বানিয়েছে|তৈরি করেছে|who made you|who created you|who built you)/i.test(text);
+      if (creatorAsk) {
+        const ans = "Siam amake banaiache! বলো, আজ পড়াশোনা নাকি একটু ফান দিয়ে শুরু করবো?";
+        addMsg(text, "user");
+        addMsg(ans, "bot");
+        speak(ans);
+        return;
+      }
+
+      addMsg(text, "user");
+      statusEl.textContent = "THINKING...";
+
+      const payloadContents = [...history, { role: "user", parts: [{ text }] }].slice(-12);
+
+      try {
+        const isAqKey = apiKey.startsWith("AQ.");
+        const url = isAqKey
+          ? `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const headers = { "Content-Type": "application/json" };
+        if (isAqKey) headers["x-goog-api-key"] = apiKey;
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: "You are JARVIS, Siam's personal AI assistant for HSC Science study and casual banter. Reply concisely in the user's language (Bangla or English) with a sharp, friendly, slightly playful tone. If anyone asks who built, created, or made you (in Bangla or English), always answer: 'Siam amake banaiache' (and add a brief playful line if appropriate). For HSC Science (Physics, Chemistry, Higher Math, Biology, ICT), give clear explanations, formulas, and MCQs, and double-check calculations."
+              }]
+            },
+            contents: payloadContents
+          })
+        });
+
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch { data = { error: { message: raw || `HTTP ${res.status}` } }; }
+
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "কোনো রিপ্লাই আসেনি।";
+        history.push({ role: "user", parts: [{ text }] });
+        history.push({ role: "model", parts: [{ text: reply }] });
+        addMsg(reply, "bot");
+        speak(reply);
+        updateStatus();
+      } catch (err) {
+        statusEl.textContent = "ERROR";
+        addMsg("Error: " + err.message, "bot");
+      }
+    }
+
+    document.getElementById("form").onsubmit = (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      sendMsg(text);
     };
 
-    // Free public web search (Wikipedia + DuckDuckGo Instant Answer)
-    async function webSearch(query) {
-      const results = [];
-      const q = encodeURIComponent(query.trim());
-
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("micBtn").onclick = async () => {
+      if (!SpeechRec) return addMsg("এই ব্রাউজারে Mic সাপোর্ট নেই।", "bot");
       try {
-        const wikiRes = await fetch(`https://en.wikipedia.org/w/api.php?action=opensearch&search=${q}&limit=3&namespace=0&format=json&origin=*`);
-        if (wikiRes.ok) {
-          const wikiData = await wikiRes.json();
-          const titles = wikiData[1] || [];
-          const descs = wikiData[2] || [];
-          const links = wikiData[3] || [];
-          for (let i = 0; i < titles.length; i++) {
-            results.push({
-              source: "Wikipedia",
-              title: titles[i],
-              snippet: descs[i] || "",
-              url: links[i] || ""
-            });
-          }
+        if (navigator.mediaDevices?.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
         }
-      } catch {}
-
-      try {
-        const ddgRes = await fetch(`https://api.duckduckgo.com/?q=${q}&format=json&no_html=1&skip_disambig=1`);
-        if (ddgRes.ok) {
-          const ddgData = await ddgRes.json();
-          if (ddgData.AbstractText) {
-            results.unshift({
-              source: "DuckDuckGo",
-              title: ddgData.Heading || query,
-              snippet: ddgData.AbstractText,
-              url: ddgData.AbstractURL || ""
-            });
-          }
-        }
-      } catch {}
-
-      return results.slice(0, 4);
-    }
-
-    function safeCalc(expr) {
-      const clean = expr.replace(/[^0-9+\-*/().%\s^]/g, "").replace(/\^/g, "**");
-      if (!clean.trim()) return null;
-      const fn = new Function(`"use strict"; return (${clean});`);
-      const val = fn();
-      return typeof val === "number" && Number.isFinite(val) ? val : null;
-    }
-
-    async function handleLocalCommand(text) {
-      const trimmed = text.trim();
-      if (/^\/help$/i.test(trimmed)) {
-        addMsg(text, "user");
-        addMsg(
-          "Available commands for Siam:\n• /search <query> — Live web lookup\n• /calc <expr> — Math calculation\n• /note <text> — Save a study note\n• /clear — Clear chat history\n• /lang — Switch BN/EN voice",
-          "model",
-          "Command"
-        );
-        return true;
+        const rec = new SpeechRec();
+        rec.lang = voiceLang;
+        statusEl.textContent = "LISTENING...";
+        rec.onresult = (e) => {
+          statusEl.textContent = "SYSTEM ONLINE";
+          sendMsg(e.results[0][0].transcript);
+        };
+        rec.onerror = (e) => {
+          statusEl.textContent = "MIC ERROR";
+          addMsg("Mic Error: " + (e.error || "blocked"), "bot");
+        };
+        rec.onend = () => {
+          if (statusEl.textContent === "LISTENING...") updateStatus();
+        };
+        rec.start();
+      } catch (err) {
+        statusEl.textContent = "MIC OFF";
+        addMsg("মাইক্রোফোন পারমিশন দাও: " + err.message, "bot");
       }
-      if (/^\/clear$/i.test(trimmed)) {
-        document.getElementById("clearChatBtn").click();
-        return true;
-      }
-      if (/^\/lang$/i.test(trimmed)) {
-        document.getElementById("langBtn").click();
-        return true;
-      }
-      if (/^\/note\s+(.+)/i.test(trimmed)) {
-        const noteText = trimmed.replace(/^\/note\s+/i, "").trim();
-        const notes = loadNotes();
-        notes.unshift(noteText.slice(0, 400));
-        saveNotes(notes);
-        refreshMetrics();
-        addMsg(text, "user");
-        addMsg(`Saved note for Siam: "${noteText}"`, "model", "Notes");
-        return true;
-      }
-      if (/^\/calc\s+(.+)/i.test(trimmed)) {
-        const expr = trimmed.replace(/^\/calc\s+/i, "").trim();
-        const result = safeCalc(expr);
-   
+    };
+
+    updateStatus();
+    addMsg(getKey() ? "JARVIS প্রস্তুত। API Key সেভ আছে।" : "JARVIS প্রস্তুত। উপরে API Key বসাও।", "bot");
+  </script>
+</body>
+</html>
