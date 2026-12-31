@@ -6,189 +6,343 @@
   <title>JARVIS — Personal AI</title>
   <style>
     :root {
-      --bg: #050a12;
-      --panel: #0b1624;
-      --cyan: #00e5ff;
-      --text: #d8f8ff;
-      --muted: #6fa3b5;
+      --bg: #050b14;
+      --panel: #0b1626;
+      --cyan: #18e6ff;
+      --cyan-soft: rgba(24, 230, 255, 0.18);
+      --text: #e6f7ff;
+      --muted: #8cb2c7;
+      --border: rgba(24, 230, 255, 0.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #0b1d33, var(--bg) 65%);
+      margin: 0;
+      background: radial-gradient(circle at top, #0d2138, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 28px;
+      padding: 14px;
     }
-    .top { width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .lang-btn, .key-btn {
-      background: var(--panel); color: var(--cyan); border: 1px solid rgba(0,229,255,.35);
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    .app { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    h1 {
-      letter-spacing: 8px; font-size: 32px; color: var(--cyan);
-      text-shadow: 0 0 18px rgba(0,229,255,.75); margin-top: 6px;
+    h1 { margin: 0; font-size: 22px; letter-spacing: 3px; color: var(--cyan); }
+    .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); margin: 4px 0 18px; }
-    .core {
-      width: 170px; height: 170px; border-radius: 50%;
+    button.primary { background: var(--cyan); color: #041019; font-weight: 700; border: none; }
+    .core-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+    .ring {
+      width: 116px; height: 116px; border-radius: 50%;
       border: 3px solid var(--cyan);
-      box-shadow: 0 0 28px rgba(0,229,255,.45), inset 0 0 24px rgba(0,229,255,.2);
-      display: grid; place-items: center; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px var(--cyan-soft), inset 0 0 20px var(--cyan-soft);
+      display: grid; place-items: center;
+      transition: transform 0.2s ease;
     }
-    .core.active { transform: scale(1.06); box-shadow: 0 0 42px rgba(0,229,255,.9), inset 0 0 32px rgba(0,229,255,.45); }
-    .core-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
-    .status { margin: 14px 0; font-size: 12px; letter-spacing: 2px; color: var(--cyan); }
+    .ring.pulse { transform: scale(1.08); }
+    .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--cyan); }
+    .status { margin-top: 8px; font-size: 12px; color: var(--muted); letter-spacing: 1px; text-align: center; }
     .chat {
-      width: 100%; max-width: 460px; flex: 1; min-height: 210px; max-height: 320px;
-      overflow-y: auto; background: rgba(11,22,36,.85); border: 1px solid rgba(0,229,255,.25);
-      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
-    .msg { padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; max-width: 88%; }
-    .bot { background: #0f2438; border-left: 3px solid #00e676; align-self: flex-start; }
-    .user { background: #143552; align-self: flex-end; }
-    .bar {
-      width: 100%; max-width: 460px; display: flex; gap: 8px; margin-top: 12px;
-    }
+    .msg { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+    .user { align-self: flex-end; background: #13324d; border: 1px solid var(--border); }
+    .bot { align-self: flex-start; background: #08121f; border: 1px solid rgba(255,255,255,0.12); }
+    .composer { display: flex; gap: 8px; }
     input {
-      flex: 1; background: var(--panel); color: var(--text); border: 1px solid rgba(0,229,255,.3);
-      border-radius: 10px; padding: 11px 12px; outline: none;
+      flex: 1;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
     }
-    .send {
-      background: var(--cyan); color: #031018; font-weight: 700; border: none;
-      border-radius: 10px; padding: 0 16px; cursor: pointer;
+    .drawer {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
     }
-    .mic {
-      width: 46px; background: var(--panel); color: var(--cyan); border: 1px solid rgba(0,229,255,.4);
-      border-radius: 10px; font-size: 18px; cursor: pointer;
-    }
+    .drawer.open { display: block; }
+    .note-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 0; font-size: 13px; }
+    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <div class="top">
-    <button class="key-btn" onclick="setKey()">API Key</button>
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">Voice: BN/EN</button>
-  </div>
-  <h1>JARVIS</h1>
-  <div class="sub">PERSONAL AI ASSISTANT</div>
-  <div class="core" id="core"><div class="core-dot"></div></div>
-  <div class="status" id="status">• SYSTEM ONLINE</div>
+  <div class="app">
+    <div class="top">
+      <h1>JARVIS</h1>
+      <div class="btns">
+        <button id="keyBtn">API Key</button>
+        <button id="langBtn">BN/EN</button>
+        <button id="noteBtn">Notes</button>
+        <button id="quizBtn">HSC Quiz</button>
+      </div>
+    </div>
 
-  <div class="chat" id="chat">
-    <div class="msg bot">Hello! I am JARVIS. বাংলা বা English—যেকোনো ভাষায় কথা বলতে পারো।</div>
-  </div>
+    <div class="core-wrap">
+      <div class="ring" id="ring"><div class="dot"></div></div>
+      <div class="status" id="status">SYSTEM ONLINE</div>
+    </div>
 
-  <div class="bar">
-    <input id="inp" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter') sendMsg()" />
-    <button class="send" onclick="sendMsg()">SEND</button>
-    <button class="mic" id="micBtn" onclick="startVoice()">🎙️</button>
+    <div class="drawer" id="drawer"></div>
+
+    <div class="chat" id="chat"></div>
+
+    <form class="composer" id="form">
+      <input id="input" placeholder="Ask JARVIS anything..." autocomplete="off" />
+      <button class="primary" type="submit">SEND</button>
+      <button type="button" id="micBtn">🎙️</button>
+    </form>
   </div>
 
   <script>
-    let voiceLang = "bn-BD";
-    const history = [];
+    const KEY_STORE = "jarvis_gemini_key";
+    const NOTE_STORE = "jarvis_hsc_notes";
+    const chatEl = document.getElementById("chat");
+    const statusEl = document.getElementById("status");
+    const ringEl = document.getElementById("ring");
+    const drawerEl = document.getElementById("drawer");
+    const inputEl = document.getElementById("input");
 
-    function setKey() {
-      const current = localStorage.getItem("GEMINI_KEY") || "";
-      const k = prompt("Gemini API Key দাও (শুধু এই ফোনে সেভ হবে):", current);
-      if (k !== null) localStorage.setItem("GEMINI_KEY", k.trim());
-    }
+    let voiceLang = localStorage.getItem("jarvis_lang") || "bn-BD";
+    let history = [];
+    let memoryKey = "";
 
-    function toggleLang() {
-      voiceLang = voiceLang === "bn-BD" ? "en-US" : "bn-BD";
-      document.getElementById("langBtn").textContent = "Voice: " + (voiceLang === "bn-BD" ? "BN" : "EN");
-    }
-
-    function addMsg(text, who) {
-      const chat = document.getElementById("chat");
+    function addMsg(text, role) {
       const div = document.createElement("div");
-      div.className = "msg " + who;
+      div.className = `msg ${role}`;
       div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
     }
 
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const hasBangla = /[\u0980-\u09FF]/.test(text);
-      u.lang = hasBangla ? "bn-BD" : "en-US";
-      u.onstart = () => document.getElementById("core").classList.add("active");
-      u.onend = () => document.getElementById("core").classList.remove("active");
+      const u = new SpeechSynthesisUtterance(text.slice(0, 350));
+      u.lang = /[\u0980-\u09FF]/.test(text) ? "bn-BD" : "en-US";
+      ringEl.classList.add("pulse");
+      u.onend = () => ringEl.classList.remove("pulse");
       window.speechSynthesis.speak(u);
     }
 
-    async function sendMsg(overrideText) {
-      const inp = document.getElementById("inp");
-      const text = (overrideText ?? inp.value).trim();
-      if (!text) return;
-      if (!overrideText) inp.value = "";
-      addMsg(text, "user");
+    function storageAvailable() {
+      try {
+        const t = "__jarvis_test__";
+        localStorage.setItem(t, "1");
+        localStorage.removeItem(t);
+        return true;
+      } catch {
+        return false;
+      }
+    }
 
-      const apiKey = localStorage.getItem("GEMINI_KEY");
+    function getKey() {
+      try {
+        const k = (localStorage.getItem(KEY_STORE) || "").trim();
+        if (k) memoryKey = k;
+        return k || memoryKey;
+      } catch {
+        return memoryKey;
+      }
+    }
+
+    function saveKey(val) {
+      const clean = (val || "").trim().replace(/\s+/g, "");
+      if (!clean) return { ok: false, msg: "খালি Key সেভ হয়নি।" };
+      memoryKey = clean;
+      try {
+        localStorage.setItem(KEY_STORE, clean);
+        const verify = (localStorage.getItem(KEY_STORE) || "").trim();
+        if (verify === clean) {
+          return { ok: true, msg: `API Key সেভ হয়েছে (localStorage, len: ${clean.length})।` };
+        }
+        return { ok: true, msg: `API Key সেশনে সেভ হয়েছে (len: ${clean.length})।` };
+      } catch (e) {
+        return { ok: true, msg: `Storage ব্লকড, তাই এই সেশনে সেভ হয়েছে (${e.message})।` };
+      }
+    }
+
+    function updateStatus() {
+      const k = getKey();
+      const st = storageAvailable() ? "STORAGE: OK" : "STORAGE: SESSION-ONLY";
+      statusEl.textContent = k ? `KEY SAVED (${k.slice(0, 4)}...) • ${st}` : `NO KEY • ${st}`;
+    }
+
+    document.getElementById("keyBtn").onclick = () => {
+      const current = getKey();
+      drawerEl.innerHTML = `
+        <b>Gemini API Key Settings</b>
+        <div class="row">
+          <input id="keyInput" type="password" placeholder="AIza... অথবা AQ.... Key পেস্ট করো" value="${current.replace(/"/g, "&quot;")}" />
+        </div>
+        <div class="row">
+          <button class="primary" id="saveKeyBtn" type="button">Save Key</button>
+          <button id="toggleKeyVis" type="button">Show/Hide</button>
+          <button id="clearKeyBtn" type="button">Clear</button>
+          <button id="closeDrawerBtn" type="button">Close</button>
+        </div>
+      `;
+      drawerEl.classList.add("open");
+
+      const keyInput = document.getElementById("keyInput");
+      document.getElementById("saveKeyBtn").onclick = () => {
+        const res = saveKey(keyInput.value);
+        addMsg(res.msg, "bot");
+        updateStatus();
+        if (res.ok) drawerEl.classList.remove("open");
+      };
+      document.getElementById("toggleKeyVis").onclick = () => {
+        keyInput.type = keyInput.type === "password" ? "text" : "password";
+      };
+      document.getElementById("clearKeyBtn").onclick = () => {
+        memoryKey = "";
+        try { localStorage.removeItem(KEY_STORE); } catch {}
+        keyInput.value = "";
+        updateStatus();
+        addMsg("API Key মুছে ফেলা হয়েছে।", "bot");
+      };
+      document.getElementById("closeDrawerBtn").onclick = () => drawerEl.classList.remove("open");
+    };
+
+    document.getElementById("langBtn").onclick = () => {
+      voiceLang = voiceLang === "bn-BD" ? "en-US" : "bn-BD";
+      try { localStorage.setItem("jarvis_lang", voiceLang); } catch {}
+      statusEl.textContent = `VOICE: ${voiceLang === "bn-BD" ? "BANGLA" : "ENGLISH"}`;
+    };
+
+    document.getElementById("noteBtn").onclick = () => {
+      let notes = [];
+      try { notes = JSON.parse(localStorage.getItem(NOTE_STORE) || "[]"); } catch {}
+      const lastBot = [...history].reverse().find(m => m.role === "model")?.parts?.[0]?.text || "";
+      const itemsHtml = notes.length
+        ? notes.map((n, i) => `<div class="note-item"><b>#${i + 1}:</b> ${n}</div>`).join("")
+        : "<div class='note-item'>এখনো কোনো নোট সেভ নেই।</div>";
+
+      drawerEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b>HSC Notes</b>
+          <button id="saveLastNote" type="button">Save Last Reply</button>
+        </div>
+        ${itemsHtml}
+      `;
+      drawerEl.classList.toggle("open");
+      const saveBtn = document.getElementById("saveLastNote");
+      if (saveBtn) {
+        saveBtn.onclick = () => {
+          if (!lastBot) return addMsg("আগে কোনো রিপ্লাই আসুক।", "bot");
+          notes.unshift(lastBot.slice(0, 400));
+          try { localStorage.setItem(NOTE_STORE, JSON.stringify(notes.slice(0, 30))); } catch {}
+          drawerEl.classList.remove("open");
+          addMsg("নোট সেভ হয়েছে।", "bot");
+        };
+      }
+    };
+
+    document.getElementById("quizBtn").onclick = () => {
+      inputEl.value = "HSC Physics বা Chemistry থেকে 1টা MCQ কুইজ দাও, অপশনসহ।";
+      document.getElementById("form").requestSubmit();
+    };
+
+    async function sendMsg(text) {
+      const apiKey = getKey();
       if (!apiKey) {
-        addMsg("আগে উপরের 'API Key' বাটনে ক্লিক করে Gemini API Key সেভ করো।", "bot");
+        addMsg("আগে API Key বাটনে চেপে Key সেভ করো।", "bot");
         return;
       }
 
-      document.getElementById("status").textContent = "• THINKING...";
-      document.getElementById("core").classList.add("active");
-      history.push({ role: "user", parts: [{ text }] });
+      addMsg(text, "user");
+      statusEl.textContent = "THINKING...";
+
+      const payloadContents = [...history, { role: "user", parts: [{ text }] }].slice(-12);
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{ text: "You are JARVIS, a sharp, concise personal AI. Reply in the same language the user uses (Bangla or English)." }]
-              },
-              contents: history
-            })
-          }
-        );
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "কোনো রিপ্লাই আসেনি, API Key চেক করো।";
+        const isAqKey = apiKey.startsWith("AQ.");
+        const url = isAqKey
+          ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const headers = { "Content-Type": "application/json" };
+        if (isAqKey) headers["x-goog-api-key"] = apiKey;
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: "You are JARVIS, a sharp personal AI for HSC Science study. Reply concisely in the user's language (Bangla or English)." }]
+            },
+            contents: payloadContents
+          })
+        });
+
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch { data = { error: { message: raw || `HTTP ${res.status}` } }; }
+
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "কোনো রিপ্লাই আসেনি।";
+        history.push({ role: "user", parts: [{ text }] });
         history.push({ role: "model", parts: [{ text: reply }] });
         addMsg(reply, "bot");
         speak(reply);
-      } catch (e) {
-        addMsg("নেটওয়ার্ক বা API সমস্যা হয়েছে।", "bot");
-      } finally {
-        document.getElementById("status").textContent = "• SYSTEM ONLINE";
-        document.getElementById("core").classList.remove("active");
+        updateStatus();
+      } catch (err) {
+        statusEl.textContent = "ERROR";
+        addMsg("Error: " + err.message, "bot");
       }
     }
 
-    function startVoice() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        alert("এই ব্রাউজারে Speech Recognition নেই; Chrome ব্যবহার করো।");
-        return;
-      }
-      const rec = new SR();
+    document.getElementById("form").onsubmit = (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      sendMsg(text);
+    };
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("micBtn").onclick = () => {
+      if (!SpeechRec) return addMsg("এই ব্রাউজারে Mic সাপোর্ট নেই।", "bot");
+      const rec = new SpeechRec();
       rec.lang = voiceLang;
-      rec.interimResults = false;
-      document.getElementById("status").textContent = "• LISTENING...";
-      document.getElementById("core").classList.add("active");
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        sendMsg(spoken);
-      };
-      rec.onerror = () => {
-        document.getElementById("status").textContent = "• SYSTEM ONLINE";
-        document.getElementById("core").classList.remove("active");
-      };
-      rec.onend = () => {
-        document.getElementById("status").textContent = "• SYSTEM ONLINE";
-      };
+      statusEl.textContent = "LISTENING...";
+      rec.onresult = (e) => sendMsg(e.results[0][0].transcript);
+      rec.onerror = () => { statusEl.textContent = "MIC ERROR"; };
       rec.start();
-    }
+    };
+
+    updateStatus();
+    addMsg(getKey() ? "JARVIS প্রস্তুত। API Key সেভ আছে।" : "JARVIS প্রস্তুত। উপরে API Key বসাও।", "bot");
   </script>
 </body>
 </html>
