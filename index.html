@@ -7,14 +7,13 @@
   <style>
     :root {
       --bg: #040b14;
-      --panel: rgba(8, 22, 38, 0.88);
-      --panel-soft: rgba(10, 29, 50, 0.72);
+      --panel: rgba(8, 22, 38, 0.9);
+      --panel-soft: rgba(10, 29, 50, 0.78);
       --cyan: #18e6ff;
       --cyan-dim: rgba(24, 230, 255, 0.35);
       --cyan-glow: rgba(24, 230, 255, 0.22);
       --text: #eaf8ff;
       --muted: #8cb6cc;
-      --ok: #38f2b8;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -22,8 +21,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, #103252 0%, #071424 45%, var(--bg) 100%);
+      background: radial-gradient(circle at 50% 0%, #103252 0%, #071424 45%, var(--bg) 100%);
       color: var(--text);
       display: flex;
       justify-content: center;
@@ -54,20 +52,18 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: inset 0 0 12px rgba(24, 230, 255, 0.08);
-      transition: 0.18s ease;
     }
 
     .top-bar button:hover {
       border-color: var(--cyan);
-      box-shadow: 0 0 14px var(--cyan-glow);
+      box-shadow: 0 0 12px var(--cyan-glow);
     }
 
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(5, 15, 28, 0.8);
+      background: rgba(5, 15, 28, 0.85);
       padding: 5px;
       border-radius: 14px;
       border: 1px solid var(--cyan-dim);
@@ -82,7 +78,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.18s ease;
     }
 
     .mode-btn.active {
@@ -102,8 +97,8 @@
 
     .hud-ring {
       position: relative;
-      width: 126px;
-      height: 126px;
+      width: 120px;
+      height: 120px;
       display: grid;
       place-items: center;
     }
@@ -128,8 +123,8 @@
     }
 
     .ring-core {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: radial-gradient(circle, #7cf5ff 0%, var(--cyan) 55%, #0a6c8a 100%);
       box-shadow: 0 0 28px var(--cyan);
@@ -141,13 +136,11 @@
       transform: scale(1.12);
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .status-line {
       font-size: 12px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--cyan);
       text-align: center;
       font-weight: 600;
@@ -165,15 +158,14 @@
       border: 1px solid var(--cyan-dim);
       border-radius: 12px;
       padding: 10px 12px;
-      overflow: hidden;
     }
 
     .hud-card::before,
     .hud-card::after {
       content: "";
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-color: var(--cyan);
       border-style: solid;
     }
@@ -182,7 +174,7 @@
     .hud-card::after { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
 
     .hud-label { font-size: 10px; letter-spacing: 1.2px; color: var(--muted); }
-    .hud-value { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .hud-value { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
     .drawer {
       display: none;
@@ -190,7 +182,6 @@
       border: 1px solid var(--cyan);
       border-radius: 14px;
       padding: 12px;
-      box-shadow: 0 0 20px rgba(24, 230, 255, 0.12);
     }
 
     .drawer.open { display: block; }
@@ -201,19 +192,14 @@
       font-size: 13px;
     }
 
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
+    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
     .chat-box {
       background: var(--panel);
       border: 1px solid var(--cyan-dim);
       border-radius: 16px;
       padding: 12px;
-      height: 290px;
+      height: 280px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -227,6 +213,7 @@
       font-size: 14px;
       line-height: 1.45;
       white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .msg.user {
@@ -237,7 +224,7 @@
 
     .msg.bot {
       align-self: flex-start;
-      background: rgba(5, 16, 30, 0.92);
+      background: rgba(5, 16, 30, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -248,11 +235,7 @@
       color: var(--muted);
     }
 
-    .composer {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .composer { display: flex; gap: 8px; align-items: center; }
 
     input, select {
       background: var(--panel);
@@ -264,7 +247,7 @@
       outline: none;
     }
 
-    .composer input { flex: 1; }
+    .composer input { flex: 1; min-width: 0; }
 
     .btn-send {
       background: var(--cyan);
@@ -274,7 +257,6 @@
       border-radius: 12px;
       padding: 11px 15px;
       cursor: pointer;
-      box-shadow: 0 0 16px var(--cyan-glow);
     }
 
     .btn-mic, .drawer button {
@@ -304,7 +286,7 @@
       <button id="quizBtn" type="button">HSC Quiz</button>
     </div>
 
-    <div class="mode-switch" role="tablist" aria-label="JARVIS Modes">
+    <div class="mode-switch">
       <button id="studyModeBtn" class="mode-btn active" type="button">📚 STUDY MODE</button>
       <button id="assistantModeBtn" class="mode-btn" type="button">🤝 ASSISTANT MODE</button>
     </div>
@@ -344,7 +326,7 @@
     <form class="composer" id="form">
       <input id="input" placeholder="Ask Siam's JARVIS or use /help..." autocomplete="off" />
       <button class="btn-send" type="submit">SEND</button>
-      <button class="btn-mic" type="button" id="micBtn" aria-label="Voice Input">🎙️</button>
+      <button class="btn-mic" type="button" id="micBtn">🎙️</button>
     </form>
   </div>
 
@@ -362,7 +344,7 @@
         systemInstruction:
           "You are JARVIS in STRICT STUDY MODE for Siam (HSC Science: Physics, Chemistry, Higher Math, Biology, ICT). " +
           "ONLY discuss study topics, formulas, derivations, concepts, practice problems, and MCQs. " +
-          "If Siam asks about casual gossip, movies, games, or unrelated life chat, politely refuse in one short line and tell him to switch to Assistant Mode for casual talk. " +
+          "If Siam asks about casual gossip, movies, games, or unrelated chat, politely refuse in one short line and tell him to switch to Assistant Mode. " +
           "Always double-check calculations. Reply in the user's language (Bangla or English). " +
           "If asked who built/created/made you, say: 'Siam amake banaiache'."
       },
@@ -371,11 +353,40 @@
         badge: "Assistant",
         systemInstruction:
           "You are JARVIS in FRIENDLY ASSISTANT MODE for Siam. " +
-          "Be warm, upbeat, witty, and conversational. Chat freely about everyday life, general knowledge, tech, football, movies, and facts—giving clear, helpful information. " +
+          "Be warm, upbeat, witty, and conversational. Chat freely about everyday life, general knowledge, tech, football, movies, and facts—giving clear, helpful info. " +
           "Reply in the user's language (Bangla or English). " +
           "If asked who built/created/made you, say: 'Siam amake banaiache'."
       }
     };
+
+    const memStore = {
+      key: "",
+      mode: "study",
+      lang: "bn-BD",
+      model: "gemini-2.5-flash",
+      notes: [],
+      history: { study: [], assistant: [] }
+    };
+
+    function safeGet(k) {
+      try { return localStorage.getItem(k); } catch { return null; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); return true; } catch { return false; }
+    }
+    function safeRemove(k) {
+      try { localStorage.removeItem(k); } catch {}
+    }
+
+    const savedMode = safeGet(MODE_STORE);
+    if (savedMode === "study" || savedMode === "assistant") memStore.mode = savedMode;
+    memStore.lang = safeGet("jarvis_lang") || "bn-BD";
+    memStore.model = safeGet(MODEL_STORE) || "gemini-2.5-flash";
+    memStore.key = (safeGet(KEY_STORE) || "").trim();
+
+    try { memStore.notes = JSON.parse(safeGet(NOTE_STORE) || "[]") || []; } catch {}
+    try { memStore.history.study = JSON.parse(safeGet(HIST_PREFIX + "study") || "[]") || []; } catch {}
+    try { memStore.history.assistant = JSON.parse(safeGet(HIST_PREFIX + "assistant") || "[]") || []; } catch {}
 
     const chatEl = document.getElementById("chat");
     const statusEl = document.getElementById("status");
@@ -388,88 +399,10 @@
     const studyModeBtn = document.getElementById("studyModeBtn");
     const assistantModeBtn = document.getElementById("assistantModeBtn");
 
-    let memoryKey = "";
-    let activeMode = "study";
-    let voiceLang = "bn-BD";
-    let modelName = "gemini-2.5-flash";
-
-    try {
-      const savedMode = localStorage.getItem(MODE_STORE);
-      if (savedMode === "study" || savedMode === "assistant") activeMode = savedMode;
-      voiceLang = localStorage.getItem("jarvis_lang") || "bn-BD";
-      modelName = localStorage.getItem(MODEL_STORE) || "gemini-2.5-flash";
-    } catch {}
-
-    function loadHistory(mode) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(HIST_PREFIX + mode) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveHistory(mode, list) {
-      try {
-        localStorage.setItem(HIST_PREFIX + mode, JSON.stringify(list.slice(-30)));
-      } catch {}
-    }
-
-    function getNotes() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(NOTE_STORE) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function getKey() {
-      try {
-        const k = (localStorage.getItem(KEY_STORE) || "").trim();
-        if (k) memoryKey = k;
-        return k || memoryKey;
-      } catch {
-        return memoryKey;
-      }
-    }
-
-    function saveKey(val) {
-      const clean = (val || "").trim().replace(/\s+/g, "");
-      if (!clean) return { ok: false, msg: "খালি Key সেভ হয়নি।" };
-      memoryKey = clean;
-      try {
-        localStorage.setItem(KEY_STORE, clean);
-        return { ok: true, msg: `API Key সেভ হয়েছে (len: ${clean.length})।` };
-      } catch {
-        return { ok: true, msg: `Session-এ Key সেভ হয়েছে (len: ${clean.length})।` };
-      }
-    }
-
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.slice(0, 350));
-      u.lang = /[\u0980-\u09FF]/.test(text) ? "bn-BD" : "en-US";
-      ringEl.classList.add("pulse");
-      u.onend = () => ringEl.classList.remove("pulse");
-      window.speechSynthesis.speak(u);
-    }
-
-    function renderChat() {
-      const hist = loadHistory(activeMode);
-      chatEl.innerHTML = "";
-      if (!hist.length) {
-        const welcome = activeMode === "study"
-          ? "Study Mode চালু। আজ HSC Physics, Chemistry, Higher Math, Biology বা ICT-এর কোন টপিক ধরবো?"
-          : "Assistant Mode চালু! হাই Siam, কী খবর? আজ গল্প করবো নাকি নতুন কোনো তথ্য জানবে?";
-        appendBubble(welcome, "bot", MODE_CONFIG[activeMode].badge);
-        return;
-      }
-      for (const m of hist) {
-        const txt = m.parts?.[0]?.text || "";
-        appendBubble(txt, m.role === "user" ? "user" : "bot", m.role === "user" ? "Siam" : "JARVIS");
-      }
+    function getHistory(mode) { return memStore.history[mode] || []; }
+    function setHistory(mode, list) {
+      memStore.history[mode] = list.slice(-30);
+      safeSet(HIST_PREFIX + mode, JSON.stringify(memStore.history[mode]));
     }
 
     function appendBubble(text, role, label) {
@@ -484,25 +417,52 @@
       chatEl.scrollTop = chatEl.scrollHeight;
     }
 
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text.slice(0, 350));
+        u.lang = /[\u0980-\u09FF]/.test(text) ? "bn-BD" : "en-US";
+        ringEl.classList.add("pulse");
+        u.onend = () => ringEl.classList.remove("pulse");
+        u.onerror = () => ringEl.classList.remove("pulse");
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
     function updateHud() {
-      const hist = loadHistory(activeMode);
-      const notes = getNotes();
-      const key = getKey();
-      modelValEl.textContent = modelName;
-      voiceValEl.textContent = voiceLang === "bn-BD" ? "BN-BD" : "EN-US";
-      memoryValEl.textContent = `${hist.length} msgs • ${notes.length} notes`;
-      studyModeBtn.classList.toggle("active", activeMode === "study");
-      assistantModeBtn.classList.toggle("active", activeMode === "assistant");
-      statusEl.textContent = key
-        ? `${MODE_CONFIG[activeMode].label} ACTIVE • KEY READY`
-        : `${MODE_CONFIG[activeMode].label} ACTIVE • NO KEY`;
+      const hist = getHistory(memStore.mode);
+      modelValEl.textContent = memStore.model;
+      voiceValEl.textContent = memStore.lang === "bn-BD" ? "BN-BD" : "EN-US";
+      memoryValEl.textContent = `${hist.length} msgs • ${memStore.notes.length} notes`;
+      studyModeBtn.classList.toggle("active", memStore.mode === "study");
+      assistantModeBtn.classList.toggle("active", memStore.mode === "assistant");
+      statusEl.textContent = memStore.key
+        ? `${MODE_CONFIG[memStore.mode].label} • KEY READY`
+        : `${MODE_CONFIG[memStore.mode].label} • NO KEY`;
+    }
+
+    function renderChat() {
+      const hist = getHistory(memStore.mode);
+      chatEl.innerHTML = "";
+      if (!hist.length) {
+        const welcome = memStore.mode === "study"
+          ? "Study Mode চালু। আজ HSC Physics, Chemistry, Higher Math, Biology বা ICT-এর কোন টপিক ধরবো?"
+          : "Assistant Mode চালু! হাই Siam, কী খবর? আজ গল্প করবো নাকি নতুন কোনো তথ্য জানবে?";
+        appendBubble(welcome, "bot", MODE_CONFIG[memStore.mode].badge);
+        return;
+      }
+      for (const m of hist) {
+        const txt = m?.parts?.[0]?.text || "";
+        appendBubble(txt, m.role === "user" ? "user" : "bot", m.role === "user" ? "Siam" : "JARVIS");
+      }
     }
 
     function setMode(mode) {
       if (mode !== "study" && mode !== "assistant") return;
-      activeMode = mode;
-      try { localStorage.setItem(MODE_STORE, mode); } catch {}
-      window.speechSynthesis?.cancel();
+      memStore.mode = mode;
+      safeSet(MODE_STORE, mode);
+      try { window.speechSynthesis?.cancel(); } catch {}
       drawerEl.classList.remove("open");
       updateHud();
       renderChat();
@@ -512,62 +472,74 @@
     assistantModeBtn.onclick = () => setMode("assistant");
 
     document.getElementById("keyBtn").onclick = () => {
-      const current = getKey();
+      const safeVal = memStore.key.replace(/"/g, "&quot;");
       drawerEl.innerHTML = `
         <b>Gemini API Key & Model</b>
         <div class="row">
-          <input id="keyInput" type="password" style="flex:1" placeholder="AIza... অথবা AQ.... Key" value="${current.replace(/"/g, "&quot;")}" />
+          <input id="keyInput" type="password" style="flex:1" placeholder="AIza... বা AQ.... Key পেস্ট করো" value="${safeVal}" />
         </div>
         <div class="row">
           <select id="modelSelect">
-            <option value="gemini-2.5-flash" ${modelName === "gemini-2.5-flash" ? "selected" : ""}>gemini-2.5-flash</option>
-            <option value="gemini-2.5-flash-lite" ${modelName === "gemini-2.5-flash-lite" ? "selected" : ""}>gemini-2.5-flash-lite</option>
+            <option value="gemini-2.5-flash" ${memStore.model === "gemini-2.5-flash" ? "selected" : ""}>gemini-2.5-flash</option>
+            <option value="gemini-2.5-flash-lite" ${memStore.model === "gemini-2.5-flash-lite" ? "selected" : ""}>gemini-2.5-flash-lite</option>
+            <option value="gemini-2.0-flash" ${memStore.model === "gemini-2.0-flash" ? "selected" : ""}>gemini-2.0-flash</option>
           </select>
           <button class="primary" id="saveKeyBtn" type="button">Save</button>
+          <button id="toggleVisBtn" type="button">Show</button>
           <button id="clearKeyBtn" type="button">Clear</button>
           <button id="closeDrawerBtn" type="button">Close</button>
         </div>
       `;
       drawerEl.classList.add("open");
 
-      document.getElementById("saveKeyBtn").onclick = () => {
-        const keyVal = document.getElementById("keyInput").value;
-        const chosenModel = document.getElementById("modelSelect").value;
-        modelName = chosenModel;
-        try { localStorage.setItem(MODEL_STORE, modelName); } catch {}
-        const res = saveKey(keyVal);
-        appendBubble(res.msg, "bot", "System");
-        updateHud();
-        if (res.ok) drawerEl.classList.remove("open");
+      const keyInput = document.getElementById("keyInput");
+      document.getElementById("toggleVisBtn").onclick = () => {
+        keyInput.type = keyInput.type === "password" ? "text" : "password";
       };
-
+      document.getElementById("saveKeyBtn").onclick = () => {
+        const clean = keyInput.value.trim().replace(/\s+/g, "");
+        memStore.model = document.getElementById("modelSelect").value;
+        safeSet(MODEL_STORE, memStore.model);
+        if (!clean) {
+          appendBubble("খালি Key সেভ হয়নি।", "bot", "System");
+          return;
+        }
+        memStore.key = clean;
+        const ok = safeSet(KEY_STORE, clean);
+        appendBubble(
+          ok ? `API Key সেভ হয়েছে (${memStore.model})।` : `Session-এ Key সেভ হয়েছে (${memStore.model})।`,
+          "bot",
+          "System"
+        );
+        updateHud();
+        drawerEl.classList.remove("open");
+      };
       document.getElementById("clearKeyBtn").onclick = () => {
-        memoryKey = "";
-        try { localStorage.removeItem(KEY_STORE); } catch {}
+        memStore.key = "";
+        safeRemove(KEY_STORE);
+        keyInput.value = "";
         updateHud();
         appendBubble("API Key মুছে ফেলা হয়েছে।", "bot", "System");
       };
-
       document.getElementById("closeDrawerBtn").onclick = () => drawerEl.classList.remove("open");
     };
 
     document.getElementById("langBtn").onclick = () => {
-      voiceLang = voiceLang === "bn-BD" ? "en-US" : "bn-BD";
-      try { localStorage.setItem("jarvis_lang", voiceLang); } catch {}
+      memStore.lang = memStore.lang === "bn-BD" ? "en-US" : "bn-BD";
+      safeSet("jarvis_lang", memStore.lang);
       updateHud();
     };
 
     document.getElementById("noteBtn").onclick = () => {
-      const notes = getNotes();
-      const hist = loadHistory(activeMode);
+      const hist = getHistory(memStore.mode);
       const lastBot = [...hist].reverse().find(m => m.role === "model")?.parts?.[0]?.text || "";
-      const itemsHtml = notes.length
-        ? notes.map((n, i) => `<div class="note-item"><b>#${i + 1}:</b> ${n}</div>`).join("")
+      const itemsHtml = memStore.notes.length
+        ? memStore.notes.map((n, i) => `<div class="note-item"><b>#${i + 1}:</b> ${n}</div>`).join("")
         : "<div class='note-item'>এখনো কোনো নোট সেভ নেই।</div>";
 
       drawerEl.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <b>Saved Notes (${MODE_CONFIG[activeMode].badge})</b>
+          <b>Saved Notes</b>
           <div class="row" style="margin:0;">
             <button id="saveLastNote" type="button">Save Last Reply</button>
             <button id="closeNoteBtn" type="button">Close</button>
@@ -579,13 +551,12 @@
 
       document.getElementById("saveLastNote")?.addEventListener("click", () => {
         if (!lastBot) return appendBubble("আগে কোনো রিপ্লাই আসুক।", "bot", "System");
-        const updated = [`[${MODE_CONFIG[activeMode].badge}] ${lastBot.slice(0, 320)}`, ...notes].slice(0, 30);
-        try { localStorage.setItem(NOTE_STORE, JSON.stringify(updated)); } catch {}
+        memStore.notes = [`[${MODE_CONFIG[memStore.mode].badge}] ${lastBot.slice(0, 320)}`, ...memStore.notes].slice(0, 30);
+        safeSet(NOTE_STORE, JSON.stringify(memStore.notes));
         drawerEl.classList.remove("open");
         updateHud();
         appendBubble("নোট সেভ হয়েছে।", "bot", "System");
       });
-
       document.getElementById("closeNoteBtn")?.addEventListener("click", () => drawerEl.classList.remove("open"));
     };
 
@@ -604,34 +575,41 @@
         );
         return true;
       }
-      if (cmd === "/study") {
-        setMode("study");
-        return true;
-      }
-      if (cmd === "/assistant") {
-        setMode("assistant");
-        return true;
-      }
-      if (cmd === "/clear") {
-        saveHistory(activeMode, []);
-        updateHud();
-        renderChat();
-        return true;
-      }
-      if (cmd === "/quiz") {
-        setMode("study");
-        sendMsg("HSC Physics বা Chemistry থেকে 1টা MCQ কুইজ দাও, অপশনসহ।");
-        return true;
-      }
+      if (cmd === "/study") { setMode("study"); return true; }
+      if (cmd === "/assistant") { setMode("assistant"); return true; }
+      if (cmd === "/clear") { setHistory(memStore.mode, []); updateHud(); renderChat(); return true; }
+      if (cmd === "/quiz") { setMode("study"); sendMsg("HSC Physics বা Chemistry থেকে 1টা MCQ কুইজ দাও, অপশনসহ।"); return true; }
       return false;
+    }
+
+    async function callGemini(apiKey, model, systemText, contents) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents
+        })
+      });
+      const raw = await res.text();
+      let data = {};
+      try { data = JSON.parse(raw); } catch { data = { error: { message: raw || `HTTP ${res.status}` } }; }
+      if (!res.ok) {
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "কোনো রিপ্লাই আসেনি।";
     }
 
     async function sendMsg(text) {
       if (handleCommand(text)) return;
 
-      const apiKey = getKey();
-      if (!apiKey) {
-        appendBubble("আগে API Key বাটনে চেপে Key সেভ করো।", "bot", "System");
+      if (!memStore.key) {
+        appendBubble("আগে উপরের 'API Key' বাটনে চেপে Key সেভ করো।", "bot", "System");
         return;
       }
 
@@ -640,5 +618,78 @@
         const ans = "Siam amake banaiache! বলো, এখন কী নিয়ে কথা বলবো?";
         appendBubble(text, "user", "Siam");
         appendBubble(ans, "bot", "JARVIS");
-        const hist = loadHistory(activeMode);
-        hist.push({ role: "user", parts: [{ text }] }, { role: "model", parts: [{ tex
+        const hist = getHistory(memStore.mode);
+        setHistory(memStore.mode, [...hist, { role: "user", parts: [{ text }] }, { role: "model", parts: [{ text: ans }] }]);
+        updateHud();
+        speak(ans);
+        return;
+      }
+
+      const modeSnapshot = memStore.mode;
+      appendBubble(text, "user", "Siam");
+      statusEl.textContent = `${MODE_CONFIG[modeSnapshot].label} • THINKING...`;
+
+      const hist = getHistory(modeSnapshot);
+      const payloadContents = [...hist, { role: "user", parts: [{ text }] }].slice(-12);
+
+      try {
+        const reply = await callGemini(
+          memStore.key,
+          memStore.model,
+          MODE_CONFIG[modeSnapshot].systemInstruction,
+          payloadContents
+        );
+        setHistory(modeSnapshot, [...hist, { role: "user", parts: [{ text }] }, { role: "model", parts: [{ text: reply }] }]);
+        if (memStore.mode === modeSnapshot) {
+          appendBubble(reply, "bot", "JARVIS");
+          speak(reply);
+        }
+        updateHud();
+      } catch (err) {
+        statusEl.textContent = "ERROR";
+        appendBubble("Error: " + err.message, "bot", "System");
+      }
+    }
+
+    document.getElementById("form").onsubmit = (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      sendMsg(text);
+    };
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("micBtn").onclick = async () => {
+      if (!SpeechRec) return appendBubble("এই ব্রাউজারে Mic সাপোর্ট নেই।", "bot", "System");
+      try {
+        if (navigator.mediaDevices?.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        }
+        const rec = new SpeechRec();
+        rec.lang = memStore.lang;
+        statusEl.textContent = "LISTENING...";
+        rec.onresult = (e) => {
+          updateHud();
+          sendMsg(e.results[0][0].transcript);
+        };
+        rec.onerror = (e) => {
+          statusEl.textContent = "MIC ERROR";
+          appendBubble("Mic Error: " + (e.error || "blocked"), "bot", "System");
+        };
+        rec.onend = () => {
+          if (statusEl.textContent === "LISTENING...") updateHud();
+        };
+        rec.start();
+      } catch (err) {
+        statusEl.textContent = "MIC OFF";
+        appendBubble("মাইক্রোফোন পারমিশন দাও: " + err.message, "bot", "System");
+      }
+    };
+
+    updateHud();
+    renderChat();
+  </script>
+</body>
+</html>
