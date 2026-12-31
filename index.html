@@ -124,13 +124,16 @@
   <script>
     const KEY_STORE = "jarvis_gemini_key";
     const NOTE_STORE = "jarvis_hsc_notes";
+    const MODEL = "gemini-3.5-flash-lite";
+
     const chatEl = document.getElementById("chat");
     const statusEl = document.getElementById("status");
     const ringEl = document.getElementById("ring");
     const drawerEl = document.getElementById("drawer");
     const inputEl = document.getElementById("input");
 
-    let voiceLang = localStorage.getItem("jarvis_lang") || "bn-BD";
+    let voiceLang = "bn-BD";
+    try { voiceLang = localStorage.getItem("jarvis_lang") || "bn-BD"; } catch {}
     let history = [];
     let memoryKey = "";
 
@@ -285,8 +288,8 @@
       try {
         const isAqKey = apiKey.startsWith("AQ.");
         const url = isAqKey
-          ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
-          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          ? `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
         const headers = { "Content-Type": "application/json" };
         if (isAqKey) headers["x-goog-api-key"] = apiKey;
@@ -331,14 +334,32 @@
     };
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    document.getElementById("micBtn").onclick = () => {
+    document.getElementById("micBtn").onclick = async () => {
       if (!SpeechRec) return addMsg("এই ব্রাউজারে Mic সাপোর্ট নেই।", "bot");
-      const rec = new SpeechRec();
-      rec.lang = voiceLang;
-      statusEl.textContent = "LISTENING...";
-      rec.onresult = (e) => sendMsg(e.results[0][0].transcript);
-      rec.onerror = () => { statusEl.textContent = "MIC ERROR"; };
-      rec.start();
+      try {
+        if (navigator.mediaDevices?.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        }
+        const rec = new SpeechRec();
+        rec.lang = voiceLang;
+        statusEl.textContent = "LISTENING...";
+        rec.onresult = (e) => {
+          statusEl.textContent = "SYSTEM ONLINE";
+          sendMsg(e.results[0][0].transcript);
+        };
+        rec.onerror = (e) => {
+          statusEl.textContent = "MIC ERROR";
+          addMsg("Mic Error: " + (e.error || "blocked"), "bot");
+        };
+        rec.onend = () => {
+          if (statusEl.textContent === "LISTENING...") updateStatus();
+        };
+        rec.start();
+      } catch (err) {
+        statusEl.textContent = "MIC OFF";
+        addMsg("মাইক্রোফোন পারমিশন দাও: " + err.message, "bot");
+      }
     };
 
     updateStatus();
