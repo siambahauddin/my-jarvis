@@ -307,7 +307,7 @@
       </div>
       <div class="hud-card">
         <div class="hud-label">MODEL</div>
-        <div class="hud-value" id="modelVal">gemini-2.5-flash</div>
+        <div class="hud-value" id="modelVal">gemini-3.5-flash-lite</div>
       </div>
       <div class="hud-card">
         <div class="hud-label">VOICE</div>
@@ -336,6 +336,7 @@
     const NOTE_STORE = "jarvis_hsc_notes";
     const MODE_STORE = "jarvis_active_mode";
     const HIST_PREFIX = "jarvis_history_";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     const MODE_CONFIG = {
       study: {
@@ -363,7 +364,7 @@
       key: "",
       mode: "study",
       lang: "bn-BD",
-      model: "gemini-2.5-flash",
+      model: DEFAULT_MODEL,
       notes: [],
       history: { study: [], assistant: [] }
     };
@@ -381,7 +382,15 @@
     const savedMode = safeGet(MODE_STORE);
     if (savedMode === "study" || savedMode === "assistant") memStore.mode = savedMode;
     memStore.lang = safeGet("jarvis_lang") || "bn-BD";
-    memStore.model = safeGet(MODEL_STORE) || "gemini-2.5-flash";
+
+    const savedModel = safeGet(MODEL_STORE);
+    if (!savedModel || savedModel === "gemini-2.5-flash" || savedModel === "gemini-2.0-flash") {
+      memStore.model = DEFAULT_MODEL;
+      safeSet(MODEL_STORE, DEFAULT_MODEL);
+    } else {
+      memStore.model = savedModel;
+    }
+
     memStore.key = (safeGet(KEY_STORE) || "").trim();
 
     try { memStore.notes = JSON.parse(safeGet(NOTE_STORE) || "[]") || []; } catch {}
@@ -480,9 +489,8 @@
         </div>
         <div class="row">
           <select id="modelSelect">
-            <option value="gemini-2.5-flash" ${memStore.model === "gemini-2.5-flash" ? "selected" : ""}>gemini-2.5-flash</option>
+            <option value="gemini-3.5-flash-lite" ${memStore.model === "gemini-3.5-flash-lite" ? "selected" : ""}>gemini-3.5-flash-lite</option>
             <option value="gemini-2.5-flash-lite" ${memStore.model === "gemini-2.5-flash-lite" ? "selected" : ""}>gemini-2.5-flash-lite</option>
-            <option value="gemini-2.0-flash" ${memStore.model === "gemini-2.0-flash" ? "selected" : ""}>gemini-2.0-flash</option>
           </select>
           <button class="primary" id="saveKeyBtn" type="button">Save</button>
           <button id="toggleVisBtn" type="button">Show</button>
@@ -583,13 +591,17 @@
     }
 
     async function callGemini(apiKey, model, systemText, contents) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const isAqKey = apiKey.startsWith("AQ.");
+      const url = isAqKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const headers = { "Content-Type": "application/json" };
+      if (isAqKey) headers["x-goog-api-key"] = apiKey;
+
       const res = await fetch(url, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
+        headers,
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemText }] },
           contents
